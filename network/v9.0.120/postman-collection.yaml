@@ -1,0 +1,656 @@
+item:
+- id: 0ce9e6a7-e002-4301-a4e3-df6fdd84038d
+  name: Generic information
+  description:
+    content: ''
+    type: text/plain
+  item: []
+  event: []
+- id: 5cd1c209-a7d7-4b6f-9351-32f8f4727ab6
+  name: Devices
+  description:
+    content: ''
+    type: text/plain
+  item:
+  - id: 2137faca-bc7c-42b6-a7f6-fa673e330b9e
+    name: Execute an action on a specific adopted device.
+    request:
+      name: Execute an action on a specific adopted device.
+      description:
+        content: Execute an action on a specific adopted device. Request body should
+          contain action name and input arguments, if apply.
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        - :siteId
+        - devices
+        - :deviceId
+        - actions
+        host:
+        - '{{baseUrl}}'
+        query: []
+        variable:
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: siteId
+          description: '(Required) '
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: deviceId
+          description: '(Required) '
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Content-Type
+        value: application/json
+      method: POST
+      auth: null
+      body:
+        mode: raw
+        raw: "{\n  \"action\": \"<string>\"\n}"
+        options:
+          raw:
+            language: json
+    response:
+    - id: 8e9dde5f-33ab-4557-a286-3b7d446b1a85
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          - :siteId
+          - devices
+          - :deviceId
+          - actions
+          host:
+          - '{{baseUrl}}'
+          query: []
+          variable:
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: siteId
+            description: '(Required) '
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: deviceId
+            description: '(Required) '
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        method: POST
+        body:
+          mode: raw
+          raw: "{\n  \"action\": \"<string>\"\n}"
+          options:
+            raw:
+              language: json
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: text/plain
+      body: ''
+      cookie: []
+      _postman_previewlanguage: text
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  - id: 700fc0bb-1b05-49b6-a56e-8273b54b88ff
+    name: List adopted devices of a site (paginated)
+    request:
+      name: List adopted devices of a site (paginated)
+      description:
+        content: List adopted devices of a site (paginated). Response contains basic
+          information about site's adopted devices.
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        - :siteId
+        - devices
+        host:
+        - '{{baseUrl}}'
+        query:
+        - disabled: false
+          key: offset
+          value: '0'
+        - disabled: false
+          key: limit
+          value: '25'
+        variable:
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: siteId
+          description: '(Required) '
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: c5f78c6a-9d5d-4ed3-82a4-4662e42fa7f3
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          - :siteId
+          - devices
+          host:
+          - '{{baseUrl}}'
+          query:
+          - key: offset
+            value: '0'
+          - key: limit
+            value: '25'
+          variable:
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: siteId
+            description: '(Required) '
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"offset\": 0,\n  \"limit\": 25,\n  \"count\": 10,\n  \"totalCount\"\
+        : 1000,\n  \"data\": [\n    {\n      \"id\": \"81e42948-dec6-3551-d6e3-679ac228dc83\"\
+        ,\n      \"name\": \"IW HD\",\n      \"model\": \"UHDIW\",\n      \"macAddress\"\
+        : \"94:2a:6f:26:c6:ca\",\n      \"ipAddress\": \"192.168.1.55\",\n      \"\
+        state\": \"OFFLINE\",\n      \"features\": [\n        \"gateway\",\n     \
+        \   \"switching\"\n      ],\n      \"interfaces\": [\n        \"radios\",\n\
+        \        \"ports\"\n      ]\n    },\n    {\n      \"id\": \"29aa4d0f-6fbd-5ab0-07eb-53dc1b73fe87\"\
+        ,\n      \"name\": \"IW HD\",\n      \"model\": \"UHDIW\",\n      \"macAddress\"\
+        : \"94:2a:6f:26:c6:ca\",\n      \"ipAddress\": \"192.168.1.55\",\n      \"\
+        state\": \"CONNECTION_INTERRUPTED\",\n      \"features\": [\n        \"accessPoint\"\
+        ,\n        \"switching\"\n      ],\n      \"interfaces\": [\n        \"radios\"\
+        ,\n        \"ports\"\n      ]\n    }\n  ]\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  - id: 24c27332-9b69-4800-ad51-c89eaf53ac3e
+    name: Get detailed information about a specific adopted device
+    request:
+      name: Get detailed information about a specific adopted device
+      description:
+        content: Get detailed information about a specific adopted device. Response
+          includes more information about a single device, as well as more detailed
+          information about device features, such as switch ports and/or access point
+          radios
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        - :siteId
+        - devices
+        - :deviceId
+        host:
+        - '{{baseUrl}}'
+        query: []
+        variable:
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: siteId
+          description: '(Required) '
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: deviceId
+          description: '(Required) '
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: 210c9d5f-a785-451b-8c2c-60b710ebcf9c
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          - :siteId
+          - devices
+          - :deviceId
+          host:
+          - '{{baseUrl}}'
+          query: []
+          variable:
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: siteId
+            description: '(Required) '
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: deviceId
+            description: '(Required) '
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"id\": \"20b499fd-b92e-6df2-4c45-090c96943571\",\n  \"name\": \"\
+        IW HD\",\n  \"model\": \"UHDIW\",\n  \"supported\": true,\n  \"macAddress\"\
+        : \"94:2a:6f:26:c6:ca\",\n  \"ipAddress\": \"192.168.1.55\",\n  \"state\"\
+        : \"ISOLATED\",\n  \"firmwareVersion\": \"6.6.55\",\n  \"firmwareUpdatable\"\
+        : false,\n  \"adoptedAt\": \"2017-12-07T01:37:02.737Z\",\n  \"provisionedAt\"\
+        : \"1953-09-21T16:50:00.690Z\",\n  \"configurationId\": \"7596498d2f367dc2\"\
+        ,\n  \"uplink\": {\n    \"deviceId\": \"70267b07-bd83-17ae-a121-8302d9a4b09e\"\
+        \n  },\n  \"features\": {\n    \"switching\": {},\n    \"accessPoint\": {}\n\
+        \  },\n  \"interfaces\": {\n    \"ports\": [\n      {\n        \"idx\": 1,\n\
+        \        \"state\": \"UNKNOWN\",\n        \"connector\": \"SFP\",\n      \
+        \  \"maxSpeedMbps\": 10000,\n        \"speedMbps\": 1000\n      },\n     \
+        \ {\n        \"idx\": 1,\n        \"state\": \"DOWN\",\n        \"connector\"\
+        : \"QSFP28\",\n        \"maxSpeedMbps\": 10000,\n        \"speedMbps\": 1000\n\
+        \      }\n    ],\n    \"radios\": [\n      {\n        \"wlanStandard\": \"\
+        802.11ax\",\n        \"frequencyGHz\": \"6\",\n        \"channelWidthMHz\"\
+        : 40,\n        \"channel\": 36\n      },\n      {\n        \"wlanStandard\"\
+        : \"802.11ac\",\n        \"frequencyGHz\": \"2.4\",\n        \"channelWidthMHz\"\
+        : 40,\n        \"channel\": 36\n      }\n    ]\n  }\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  - id: a2e416e9-70dc-460a-a0c7-745ca299f61e
+    name: Get latest (live) statistics of a specific adopted device
+    request:
+      name: Get latest (live) statistics of a specific adopted device
+      description:
+        content: Get latest (live) statistics of a specific adopted device. Response
+          contains latest readings from a single device, such as CPU and memory utilization,
+          uptime, uplink tx/rx rates etc
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        - :siteId
+        - devices
+        - :deviceId
+        - statistics
+        - latest
+        host:
+        - '{{baseUrl}}'
+        query: []
+        variable:
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: siteId
+          description: '(Required) '
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: deviceId
+          description: '(Required) '
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: 94c4e0cb-52a4-44cf-ad2d-28cac4b6293d
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          - :siteId
+          - devices
+          - :deviceId
+          - statistics
+          - latest
+          host:
+          - '{{baseUrl}}'
+          query: []
+          variable:
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: siteId
+            description: '(Required) '
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: deviceId
+            description: '(Required) '
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"uptimeSec\": 8185,\n  \"lastHeartbeatAt\": \"2015-01-17T23:24:30.119Z\"\
+        ,\n  \"nextHeartbeatAt\": \"1990-05-19T14:56:23.472Z\",\n  \"loadAverage1Min\"\
+        : 9396.514132729077,\n  \"loadAverage5Min\": 977.8191552918147,\n  \"loadAverage15Min\"\
+        : 4879.235586405495,\n  \"cpuUtilizationPct\": 86.52067593339807,\n  \"memoryUtilizationPct\"\
+        : 8780.347443237173,\n  \"uplink\": {\n    \"txRateBps\": 3328,\n    \"rxRateBps\"\
+        : 8261\n  },\n  \"interfaces\": {\n    \"radios\": [\n      {\n        \"\
+        frequencyGHz\": \"6\",\n        \"txRetriesPct\": 7406.566580109867\n    \
+        \  },\n      {\n        \"frequencyGHz\": \"2.4\",\n        \"txRetriesPct\"\
+        : 1035.343455515526\n      }\n    ]\n  }\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  event: []
+- id: f5873506-07e4-4e19-936b-dbff0cb4a70d
+  name: Sites
+  description:
+    content: ''
+    type: text/plain
+  item:
+  - id: d99efc15-bb3a-4a2a-b39d-908938bbe290
+    name: List local sites (paginated)
+    request:
+      name: List local sites (paginated)
+      description:
+        content: List local sites managed by this Network application (paginated).
+          Setups using Multi-Site option enabled will return all created sites, while
+          if option is disabled it will return just the default site.
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        host:
+        - '{{baseUrl}}'
+        query:
+        - disabled: false
+          key: offset
+          value: '0'
+        - disabled: false
+          key: limit
+          value: '25'
+        variable:
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: c8298ecb-3b58-44c6-b22c-ed6968b04ba0
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          host:
+          - '{{baseUrl}}'
+          query:
+          - key: offset
+            value: '0'
+          - key: limit
+            value: '25'
+          variable:
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"offset\": 0,\n  \"limit\": 25,\n  \"count\": 10,\n  \"totalCount\"\
+        : 1000,\n  \"data\": [\n    {\n      \"id\": \"e7699bc9-b65d-be41-0a5a-af4379a71d60\"\
+        ,\n      \"name\": \"string\"\n    },\n    {\n      \"id\": \"01b20e1b-aeaa-cc06-62b4-f176d8fbfae4\"\
+        ,\n      \"name\": \"string\"\n    }\n  ]\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  event: []
+- id: 6d7e467d-d313-46e0-881a-8b2c3d594c30
+  name: Clients
+  description:
+    content: ''
+    type: text/plain
+  item:
+  - id: 9836447b-a1b4-4a65-a50e-6815ffb20ea8
+    name: List connected clients of a site (paginated)
+    request:
+      name: List connected clients of a site (paginated)
+      description:
+        content: List connected clients of a site (paginated). Clients are either
+          physical devices (computers, smartphones, connected by wire or wirelessly),
+          or active VPN connections.
+        type: text/plain
+      url:
+        path:
+        - v1
+        - sites
+        - :siteId
+        - clients
+        host:
+        - '{{baseUrl}}'
+        query:
+        - disabled: false
+          key: offset
+          value: '0'
+        - disabled: false
+          key: limit
+          value: '25'
+        variable:
+        - disabled: false
+          type: any
+          value: <uuid>
+          key: siteId
+          description: '(Required) '
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: e93a09b1-4d4b-4948-842f-d1227ac8b89f
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - sites
+          - :siteId
+          - clients
+          host:
+          - '{{baseUrl}}'
+          query:
+          - key: offset
+            value: '0'
+          - key: limit
+            value: '25'
+          variable:
+          - disabled: false
+            type: any
+            value: <uuid>
+            key: siteId
+            description: '(Required) '
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"offset\": 0,\n  \"limit\": 25,\n  \"count\": 10,\n  \"totalCount\"\
+        : 1000,\n  \"data\": [\n    {\n      \"type\": \"string\",\n      \"id\":\
+        \ \"7d86cb70-a213-d63b-23cf-ccc2d5ac2fe6\",\n      \"name\": \"string\",\n\
+        \      \"connectedAt\": \"1960-07-20T03:52:23.493Z\",\n      \"ipAddress\"\
+        : \"string\"\n    },\n    {\n      \"type\": \"string\",\n      \"id\": \"\
+        3627e3cd-9d91-deef-ac5f-e6f213466a08\",\n      \"name\": \"string\",\n   \
+        \   \"connectedAt\": \"1949-04-27T15:48:30.830Z\",\n      \"ipAddress\": \"\
+        string\"\n    }\n  ]\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  event: []
+- id: d5a0cee5-d3c9-4268-9587-0f7ec58fa9dd
+  name: About application
+  description:
+    content: ''
+    type: text/plain
+  item:
+  - id: 65915e64-bca2-428c-bf78-73a5c6d4c3ec
+    name: Get application info
+    request:
+      name: Get application info
+      description:
+        content: Get generic information about the Network application
+        type: text/plain
+      url:
+        path:
+        - v1
+        - info
+        host:
+        - '{{baseUrl}}'
+        query: []
+        variable:
+        - description: ID of the console to proxy requests to
+          type: any
+          value: '{{consoleId}}'
+          key: consoleId
+      header:
+      - key: Accept
+        value: application/json
+      method: GET
+      auth: null
+    response:
+    - id: bf9b155b-88c3-4ded-a0a4-7090d04f8c00
+      name: OK
+      originalRequest:
+        url:
+          path:
+          - v1
+          - info
+          host:
+          - '{{baseUrl}}'
+          query: []
+          variable:
+          - description: ID of the console to proxy requests to
+            type: any
+            value: '{{consoleId}}'
+            key: consoleId
+        header:
+        - key: Accept
+          value: application/json
+        method: GET
+        body: {}
+      status: OK
+      code: 200
+      header:
+      - key: Content-Type
+        value: application/json
+      body: "{\n  \"applicationVersion\": \"9.1.0\"\n}"
+      cookie: []
+      _postman_previewlanguage: json
+    event: []
+    protocolProfileBehavior:
+      disableBodyPruning: true
+  event: []
+event: []
+variable:
+- description:
+    content: ID of the console to proxy requests to
+    type: text/plain
+  type: any
+  value: 942A6FF664C0000000000964970E0000000009E710560000000068A9873F:9999999999
+  key: consoleId
+- type: string
+  value: https://api.ui.com/v1/connector/consoles/{{consoleId}}/proxy/network/integration
+  key: baseUrl
+info:
+  _postman_id: 320bc6f3-0140-49d7-8784-f6ca673005a8
+  name: UniFi Network API
+  schema: https://schema.getpostman.com/json/collection/v2.1.0/collection.json
+  description:
+    content: The API provides powerful tools to manage Sites, Devices, and Clients,
+      offering access to detailed configuration, real-time status, and live statistics.
+      It supports insights for WiFi, Wired, and VPN clients, including connection
+      details.
+    type: text/plain
